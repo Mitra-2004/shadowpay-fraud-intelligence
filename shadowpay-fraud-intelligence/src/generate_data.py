@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
@@ -40,6 +41,5 @@ def generate(n=20000, seed=42):
     return df
 
 if __name__ == "__main__":
-    from pathlib import Path
     generate()
     print("Generated data/raw/transactions.csv")
