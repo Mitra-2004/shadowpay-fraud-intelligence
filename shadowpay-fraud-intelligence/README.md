@@ -29,3 +29,7 @@ The training script uses a stratified 80/20 random holdout (seed 42), balanced c
 
 ## Note
 This project uses synthetic data and is intended for educational/portfolio use. It does not make real financial decisions.
+
+## Regression test
+
+From the inner project directory, run `python -m unittest discover -s tests -v` after installing the requirements. The generator test checks importability, deterministic output, identifier uniqueness and selected feature bounds. Generated test data is isolated in a temporary directory; existing training data is not overwritten.
