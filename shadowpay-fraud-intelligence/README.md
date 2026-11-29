@@ -14,6 +14,9 @@ Synthetic transactions → preprocessing → feature engineering → ML model �
 - Streamlit analytics dashboard
 
 ## Run
+
+From the inner `shadowpay-fraud-intelligence/` directory (the directory containing `src/` and `dashboard/`), use an isolated Python environment. Run the generator before training and training before opening the dashboard.
+
 ```bash
 pip install -r requirements.txt
 python src/generate_data.py
