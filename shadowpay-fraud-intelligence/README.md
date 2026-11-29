@@ -8,7 +8,7 @@ Synthetic transactions → preprocessing → feature engineering → ML model �
 ## Features
 - Synthetic payment transaction generation
 - Class-imbalance-aware fraud modeling
-- Logistic Regression, Random Forest and XGBoost comparison
+- Logistic Regression and Random Forest comparison
 - Explainable risk reasons
 - Transaction-level risk scoring
 - Streamlit analytics dashboard
@@ -23,6 +23,9 @@ python src/generate_data.py
 python src/train_model.py
 streamlit run dashboard/app.py
 ```
+
+## Evaluation
+The training script uses a stratified 80/20 random holdout (seed 42), balanced class weights, ROC-AUC and a classification report at a 0.5 threshold. These synthetic-label metrics do not establish real-world fraud performance.
 
 ## Note
 This project uses synthetic data and is intended for educational/portfolio use. It does not make real financial decisions.
