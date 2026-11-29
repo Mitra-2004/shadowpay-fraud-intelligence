@@ -20,5 +20,10 @@ class GeneratorTests(unittest.TestCase):
                 self.assertEqual(len(frame), 20)
                 self.assertTrue(Path('data/raw/transactions.csv').is_file())
                 self.assertTrue(frame.transaction_id.is_unique)
+                self.assertTrue(frame.hour.between(0, 23).all())
+                self.assertTrue(frame.fraud.isin([0, 1]).all())
+                self.assertTrue(frame.merchant_risk.between(0, 1).all())
+                repeated = module.generate(n=20, seed=42)
+                self.assertTrue(frame.equals(repeated))
             finally:
                 os.chdir(original)
